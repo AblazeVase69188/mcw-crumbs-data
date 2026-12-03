@@ -48,5 +48,16 @@
     "patrolintegration": {
         "starttime": "2023-11-12T00:00:00Z",
         "endtime": ""
+    },
+    "checkhomoglyph": {
+        "username": "Am3tcy"
+    },
+    "checkduplicate": {
+        "username": "AblazeVase69188",
+        "limit": "200"
+    },
+    "checkmove": {
+        "username": "AblazeVase69188",
+        "limit": "50"
     }
 }

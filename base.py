@@ -56,9 +56,31 @@ def activeusers_get_config():  # activeusers.py读取配置
 
 def checkhiddenrc_get_config():  # checkhiddenrc.py读取配置
     checkhiddenrc_config = config.get("checkhiddenrc", {})
-    endtime = checkhiddenrc_config.get("starttime")
-    starttime = checkhiddenrc_config.get("endtime")
+    starttime = checkhiddenrc_config.get("starttime")
+    endtime = checkhiddenrc_config.get("endtime")
     return starttime, endtime
+
+
+def checkhomoglyph_get_config():  # checkhomoglyph.py读取配置
+    checkhomoglyph_config = config.get("checkhomoglyph", {})
+    queryusername = checkhomoglyph_config.get("username")
+    return queryusername
+
+
+def checkduplicate_get_config():  # checkduplicate.py读取配置
+    checkduplicate_config = config.get("checkduplicate", {})
+    queryusername = checkduplicate_config.get("username")
+    limit_val = checkduplicate_config.get("limit")
+    limit = int(limit_val) if limit_val is not None and str(limit_val).strip() != '' else None
+    return queryusername, limit
+
+
+def checkmove_get_config():  # checkmove.py读取配置
+    checkmove_config = config.get("checkmove", {})
+    queryusername = checkmove_config.get("username")
+    limit_val = checkmove_config.get("limit")
+    limit = int(limit_val) if limit_val is not None and str(limit_val).strip() != '' else 50
+    return queryusername, limit
 
 
 def patrolintegration_get_config():  # patrolintegration.py读取配置
@@ -181,6 +203,28 @@ def output(filename, data, extension):  # 将文件输出到output文件夹
     else:
         with open(output_filename, "w", encoding="utf-8") as output_file:
             output_file.write(data)
+
+
+def print_report(report):  # 无法用当前编码输出的字符以问号代替，避免程序中断
+    for line in report:
+        try:
+            print(line)
+        except UnicodeEncodeError:
+            encoding = sys.stdout.encoding or "utf-8"
+            print(line.encode(encoding, errors="replace").decode(encoding, errors="replace"))
+
+
+def safe_filename(name):  # 用户名可能含有文件名中不允许的字符（如IP用户的冒号）
+    for char in '\\/:*?"<>|':
+        name = name.replace(char, "_")
+    return name
+
+
+def wait_exit():  # 等待用户按回车，方便双击运行时查看结果
+    try:
+        input("按回车键退出")
+    except EOFError:  # 非交互运行时直接退出
+        pass
 
 
 def sleep(override_interval=None):  # 请求间隔
